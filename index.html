@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8eee9">
+  <meta name="description" content="A little question, asked with all my heart.">
+  <title>A little question for you</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #382526;
+      --muted: #80696a;
+      --rose: #b75e68;
+      --rose-dark: #994953;
+      --paper: #fffaf5;
+      --line: #f0dfd8;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--sans);
+      background:
+        radial-gradient(ellipse at 13% 19%, rgba(255,255,255,.8), transparent 35%),
+        radial-gradient(ellipse at 88% 79%, rgba(224,169,151,.23), transparent 34%),
+        linear-gradient(135deg, #f8eee9 0%, #f5e6e1 52%, #f8eee6 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      opacity: .18;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 48px));
+      min-height: 100vh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #866c6c;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark { color: var(--rose); font-size: 18px; letter-spacing: 0; }
+    .header-note { font-family: var(--serif); font-size: 14px; font-style: italic; letter-spacing: .02em; text-transform: none; }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 28px 0 46px;
+    }
+
+    .proposal-card {
+      position: relative;
+      width: min(100%, 970px);
+      min-height: 570px;
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.88);
+      border-radius: 8px 8px 8px 8px;
+      background: var(--paper);
+      box-shadow: 0 28px 80px rgba(92, 52, 50, .12), 0 4px 14px rgba(92, 52, 50, .04);
+      animation: arrive .9s cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    .copy {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 68px 30px 68px 76px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--rose);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .21em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before { width: 25px; height: 1px; content: ""; background: currentColor; }
+
+    h1 {
+      max-width: 480px;
+      margin: 25px 0 20px;
+      font-family: var(--serif);
+      font-size: clamp(43px, 5vw, 62px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.04;
+    }
+
+    h1 em { color: var(--rose); font-weight: 400; }
+
+    .letter {
+      max-width: 375px;
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.85;
+    }
+
+    .flourish {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 135px;
+      margin: 28px 0 25px;
+      color: #c78b87;
+    }
+    .flourish::before, .flourish::after { height: 1px; flex: 1; content: ""; background: #ead4ce; }
+    .flourish span { font-size: 13px; }
+
+    .question-label {
+      margin: 0 0 13px;
+      color: #80696a;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .question {
+      margin: 0 0 23px;
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.4vw, 39px);
+      font-weight: 400;
+      letter-spacing: -.03em;
+      line-height: 1.2;
+    }
+
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    button {
+      min-height: 48px;
+      border: 0;
+      border-radius: 3px;
+      font: inherit;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    button:hover { transform: translateY(-2px); }
+    button:focus-visible { outline: 3px solid #d9a3a1; outline-offset: 4px; }
+
+    .yes-button {
+      padding: 0 21px;
+      color: white;
+      background: var(--rose);
+      box-shadow: 0 8px 18px rgba(183, 94, 104, .19);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    .yes-button:hover { background: var(--rose-dark); box-shadow: 0 10px 20px rgba(183, 94, 104, .26); }
+
+    .time-button {
+      padding: 0 10px;
+      color: #80696a;
+      background: transparent;
+      font-family: var(--serif);
+      font-size: 14px;
+      font-style: italic;
+    }
+    .time-button:hover { color: var(--rose-dark); }
+
+    .signoff {
+      margin: 23px 0 0;
+      color: #a38c89;
+      font-family: var(--serif);
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    .art {
+      position: relative;
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 53% 48%, rgba(255,255,255,.53), transparent 43%),
+        linear-gradient(153deg, #ead0c9 0%, #e4c2b9 50%, #d8aaa3 100%);
+    }
+
+    .art::before, .art::after {
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      border: 1px solid rgba(255,255,255,.29);
+      border-radius: 50%;
+      content: "";
+    }
+    .art::after { width: 310px; height: 310px; border-color: rgba(255,255,255,.22); }
+
+    .sun-disc {
+      position: absolute;
+      width: 355px;
+      height: 355px;
+      border-radius: 50%;
+      background: rgba(255, 247, 239, .19);
+      filter: blur(2px);
+    }
+
+    .ring-wrap {
+      position: relative;
+      z-index: 1;
+      width: 240px;
+      height: 300px;
+      display: grid;
+      place-items: center;
+      transform: rotate(-9deg);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .ring {
+      position: relative;
+      width: 142px;
+      height: 142px;
+      border: 10px solid #f9e7c1;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(179,122,73,.12));
+      box-shadow: inset 2px 3px 6px rgba(255,255,255,.86), inset -4px -3px 7px rgba(125,83,53,.14), 4px 12px 22px rgba(90,49,45,.22);
+    }
+
+    .ring::before {
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      width: 47px;
+      height: 47px;
+      content: "";
+      background: linear-gradient(145deg, #fffefa 7%, #efdfd5 52%, #c9938d 100%);
+      clip-path: polygon(50% 0, 85% 34%, 100% 57%, 50% 100%, 0 57%, 15% 34%);
+      filter: drop-shadow(0 4px 5px rgba(92,50,51,.2));
+      transform: translateX(-50%);
+    }
+    .ring::after {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 19px;
+      content: "";
+      background: rgba(255,255,255,.9);
+      transform: translateX(-50%);
+    }
+
+    .sparkle { position: absolute; color: rgba(255,255,255,.88); font-family: var(--serif); }
+    .sparkle.one { top: 19%; left: 22%; font-size: 21px; }
+    .sparkle.two { top: 30%; right: 18%; font-size: 13px; }
+    .sparkle.three { bottom: 20%; left: 24%; font-size: 14px; }
+    .sparkle.four { right: 24%; bottom: 18%; font-size: 23px; }
+
+    .art-caption {
+      position: absolute;
+      right: 24px;
+      bottom: 22px;
+      left: 24px;
+      color: rgba(83,54,54,.72);
+      font-family: var(--serif);
+      font-size: 13px;
+      font-style: italic;
+      letter-spacing: .03em;
+      text-align: center;
+    }
+
+    footer {
+      min-height: 67px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #987f7d;
+      font-family: var(--serif);
+      font-size: 13px;
+      font-style: italic;
+    }
+    footer span { margin: 0 7px; color: var(--rose); font-style: normal; }
+
+    .response-panel {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      background: rgba(255,250,245,.97);
+      text-align: center;
+      animation: arrive .45s ease both;
+    }
+    .response-panel[hidden] { display: none; }
+    .response-inner { max-width: 520px; }
+    .response-icon { margin-bottom: 12px; color: var(--rose); font-size: 39px; }
+    .response-panel h2 { margin: 0 0 16px; font: 400 clamp(37px, 5vw, 54px)/1.05 var(--serif); letter-spacing: -.04em; }
+    .response-panel p { margin: 0 auto 24px; max-width: 400px; color: var(--muted); font: 17px/1.8 var(--serif); }
+    .response-panel .yes-button { min-width: 140px; }
+    .confetti { position: fixed; top: -14px; z-index: 10; width: 9px; height: 14px; opacity: 0; pointer-events: none; animation: confetti-fall var(--fall, 3s) ease-in forwards; }
+
+    @keyframes arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -11px; } }
+    @keyframes confetti-fall { 0% { opacity: 0; transform: translateY(-10px) rotate(0); } 8% { opacity: 1; } 100% { opacity: 0; transform: translateY(105vh) rotate(650deg); } }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 28px, 560px); }
+      header { height: 68px; }
+      .header-note { font-size: 13px; }
+      main { padding: 14px 0 28px; }
+      .proposal-card { grid-template-columns: 1fr; }
+      .copy { padding: 43px 30px 39px; }
+      h1 { max-width: 440px; margin-top: 20px; font-size: clamp(43px, 11vw, 58px); }
+      .letter { font-size: 16px; }
+      .flourish { margin: 23px 0 20px; }
+      .art { min-height: 250px; }
+      .art::before { width: 270px; height: 270px; }
+      .art::after { width: 215px; height: 215px; }
+      .sun-disc { width: 245px; height: 245px; }
+      .ring-wrap { width: 175px; height: 205px; transform: scale(.72) rotate(-9deg); }
+      .sparkle.one { top: 16%; left: 23%; }
+      .sparkle.two { top: 20%; right: 22%; }
+      .sparkle.three { bottom: 22%; left: 25%; }
+      .sparkle.four { right: 24%; bottom: 19%; }
+      .art-caption { bottom: 13px; }
+      footer { min-height: 53px; }
+    }
+
+    @media (max-width: 380px) {
+      .page { width: calc(100% - 20px); }
+      .copy { padding-right: 22px; padding-left: 22px; }
+      .actions { gap: 4px; }
+      .yes-button { padding: 0 15px; }
+      .time-button { padding: 0 7px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">♡</span><span>A little note</span></div>
+      <div class="header-note">just for you</div>
+    </header>
+
+    <main>
+      <article class="proposal-card" aria-labelledby="page-title">
+        <section class="copy">
+          <div class="eyebrow">To my favorite person</div>
+          <h1 id="page-title">Life is sweeter <em>with you.</em></h1>
+          <p class="letter">You make the ordinary feel like something worth remembering. I love who I am beside you, and I want to keep choosing you through every little moment still to come.</p>
+          <div class="flourish" aria-hidden="true"><span>♡</span></div>
+          <p class="question-label">So, from the bottom of my heart…</p>
+          <p class="question">Will you marry me?</p>
+          <div class="actions">
+            <button class="yes-button" id="yes-button" type="button">Yes, a thousand times <span aria-hidden="true">♡</span></button>
+            <button class="time-button" id="time-button" type="button">I need a little time</button>
+          </div>
+          <p class="signoff">Forever yours</p>
+        </section>
+
+        <div class="art" aria-label="A softly glowing ring illustration" role="img">
+          <div class="sun-disc" aria-hidden="true"></div>
+          <span class="sparkle one" aria-hidden="true">✧</span>
+          <span class="sparkle two" aria-hidden="true">✦</span>
+          <span class="sparkle three" aria-hidden="true">✧</span>
+          <span class="sparkle four" aria-hidden="true">·</span>
+          <div class="ring-wrap" aria-hidden="true"><div class="ring"></div></div>
+          <div class="art-caption">A lifetime of little moments</div>
+        </div>
+
+        <section class="response-panel" id="response-panel" aria-live="polite" hidden>
+          <div class="response-inner">
+            <div class="response-icon" id="response-icon" aria-hidden="true">♡</div>
+            <h2 id="response-title"></h2>
+            <p id="response-message"></p>
+            <button class="yes-button" id="back-button" type="button" hidden>Back to my note</button>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer>Made with all my heart <span aria-hidden="true">♥</span> and a little bit of courage</footer>
+  </div>
+
+  <script>
+    // Personalize these two lines before sharing, if you'd like.
+    const HER_NAME = "";
+    const YOUR_NAME = "";
+
+    const panel = document.querySelector("#response-panel");
+    const title = document.querySelector("#response-title");
+    const message = document.querySelector("#response-message");
+    const icon = document.querySelector("#response-icon");
+    const backButton = document.querySelector("#back-button");
+    const signoff = document.querySelector(".signoff");
+    const pageTitle = document.querySelector("#page-title");
+
+    if (HER_NAME.trim()) {
+      document.title = `A little question for ${HER_NAME.trim()}`;
+      pageTitle.innerHTML = `Life is sweeter <em>with you, ${HER_NAME.trim()}.</em>`;
+    }
+    if (YOUR_NAME.trim()) signoff.textContent = `Forever yours, ${YOUR_NAME.trim()}`;
+
+    function showResponse(kind) {
+      panel.hidden = false;
+      if (kind === "yes") {
+        icon.textContent = "♥";
+        title.textContent = "You just made me the happiest person alive.";
+        message.textContent = "I love you so much. Here's to every adventure, every quiet morning, and every tomorrow — together.";
+        backButton.hidden = true;
+        celebrate();
+      } else {
+        icon.textContent = "♡";
+        title.textContent = "Of course, my love.";
+        message.textContent = "Take all the time you need. You never have to rush a heart-sized answer — I'm here whenever you're ready.";
+        backButton.hidden = false;
+      }
+      backButton.focus();
+    }
+
+    function celebrate() {
+      const colors = ["#b75e68", "#e2b879", "#f4d9d0", "#a66d76", "#fff5e8"];
+      for (let i = 0; i < 72; i++) {
+        const bit = document.createElement("i");
+        bit.className = "confetti";
+        bit.setAttribute("aria-hidden", "true");
+        bit.style.left = `${Math.random() * 100}vw`;
+        bit.style.background = colors[i % colors.length];
+        bit.style.borderRadius = i % 3 === 0 ? "50%" : "2px";
+        bit.style.setProperty("--fall", `${2.5 + Math.random() * 2.5}s`);
+        bit.style.animationDelay = `${Math.random() * .8}s`;
+        document.body.append(bit);
+        window.setTimeout(() => bit.remove(), 6000);
+      }
+    }
+
+    document.querySelector("#yes-button").addEventListener("click", () => showResponse("yes"));
+    document.querySelector("#time-button").addEventListener("click", () => showResponse("time"));
+    backButton.addEventListener("click", () => {
+      panel.hidden = true;
+      document.querySelector("#time-button").focus();
+    });
+  </script>
+</body>
+</html>
+
